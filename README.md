@@ -13,7 +13,23 @@ de algo existente, más un modo acotado para una sección o componente.
 
 ## Instalación
 
-**Con el CLI de skills (recomendado):**
+**Todo de una (recomendado en una máquina nueva):** instala design-director, taste-skill,
+emilkowalski/skills, gsap-skills y ui-ux-pro-max en global, y configura el MCP de 21st si le pasás
+la key. Pide Node 22+, Claude Code, Python 3 y Chrome/Edge.
+
+```powershell
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/tutegaiar/design-director/main/install.ps1 | iex
+```
+
+```bash
+# Linux / macOS
+curl -fsSL https://raw.githubusercontent.com/tutegaiar/design-director/main/install.sh | bash
+```
+
+impeccable va por proyecto: `npx impeccable install` desde la raíz y `/impeccable init` en Claude Code.
+
+**Solo esta skill, con el CLI de skills:**
 
 ```bash
 npx skills add https://github.com/tutegaiar/design-director
@@ -91,6 +107,7 @@ podés invocarla explícitamente: `usá la skill design-director`.
 ```
 design-director/
 ├── SKILL.md                      flujo principal: detección, modo, entrevista, brief, ejecución
+├── install.ps1 / install.sh      instalación completa (skills hermanas + MCP) en una máquina nueva
 └── references/
     ├── entrevista.md             preguntas por modo y por tipo de producto
     ├── analisis-referencias.md   protocolo para analizar páginas modelo
