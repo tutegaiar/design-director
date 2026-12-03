@@ -7,7 +7,7 @@ componente de reemplazo: toda lista publicada de "usá esto en vez de aquello" s
 siguiente ola de tells en meses. Los reemplazos son **procedimientos** (derivar del sujeto, repartir
 de la librería, decidir una vez), no productos.
 
-Consolidado de taste-skill (`tells.md`, reglas de la casa), impeccable (`craft-floor.md`) y la skill
+Consolidado de taste-skill (el registro `tells.md` de su 2.1, que la 2.5 ya no trae, más las reglas de la casa de 2.5), impeccable (`craft-floor.md`) y la skill
 `frontend-design` de Anthropic. **Prohibido** = el inspector de taste-skill falla la página;
 **advertido** = la marca y necesitás un motivo; **default** = no se mide, pero si el eje quedó libre
 no se gasta ahí.
@@ -94,7 +94,7 @@ Las mayúsculas trackeadas chicas son el único ítem de este grupo que también
 
 ## Tells de copy
 
-Marcados por `lint.mjs` de taste-skill: los verbos y adjetivos del género (*unlock, supercharge,
+Marcados por `copy-lint.mjs` de taste-skill 2.5 (ids `copy-slop-word`, `copy-stock-phrase`, `copy-two-fragment`, `copy-virtue`…): los verbos y adjetivos del género (*unlock, supercharge,
 seamless, elevate, effortless, cutting-edge, all-in-one*; en castellano: *potenciá, llevá al
 siguiente nivel, soluciones integrales, experiencia única, sin esfuerzo, de vanguardia*); la
 corrección ("no es solo X, es Y"); titulares en tricolon; "Get started"/"Learn more" y

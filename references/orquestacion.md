@@ -1,17 +1,23 @@
-# Orquestación de taste-skill, ui-ux-pro-max e impeccable
+# Orquestación de taste-skill, ui-ux-pro-max, impeccable y emilkowalski/skills
+
+> Escrito contra **tasteskill 2.5.1** (noviembre 2026), ui-ux-pro-max 2.x, impeccable 4.7 y la
+> colección de Emil de noviembre 2026. Las cuatro cambian seguido. Si el `SKILL.md` instalado de
+> alguna dice otra versión o un comando de acá falla, **leé ese `SKILL.md` entero y seguilo**: esta
+> referencia dice *cuándo* y *para qué* usar cada una; el *cómo* exacto lo tiene cada skill.
 
 ## Qué es cada una, en una línea
 
 | Skill | Naturaleza | Fuerte en | Floja en |
 |---|---|---|---|
 | **ui-ux-pro-max** | base de datos buscable + motor de reglas (Python, sin dependencias) | orientarse rápido por tipo de producto: patrón de landing, estilo, paleta, par tipográfico, anti-patrones de la industria, 119 guías UX, 22 stacks, charts, a11y | no construye ni mira el resultado; sus estilos sugeridos a veces traen sombras suaves, glass o gradientes que las otras dos prohíben |
-| **taste-skill** (`design-taste-frontend`) | método de dirección de arte + inspector en Chrome real (Node 22+) | que la página pertenezca a *este* sujeto: inventario, argumento, tres direcciones repartidas de una librería de 247 sitios premiados, la frase de la idea, fotos reales de archivos abiertos con crédito, reglas de la casa medidas por `inspect.mjs`, crítica de jurado | es lenta y cara (30–45 min, cientos de miles de tokens por página); muy opinada: si el brief pide gradientes o glass, hay que pasarle `--allow` |
+| **taste-skill** (`design-taste-frontend`, v2.5) | un sistema de página (`starter.html`, `system.css`) + repartidores (hero, paleta, tipografía, momentos) + checker y **gate** en Chrome real (Node 22+) | sitios de empresa al nivel de figma.com / x.ai: el tipo de negocio decide todo (software · gaming · tech · product · service · place), una sección por pantalla, bordes iguales, fotos reales (stand-ins con licencia de Wikimedia si el cliente no tiene), UI real del producto en software, copy con voz propia y `copy-lint`, un checker de más de 100 reglas a 1440/1024/768/390 y un gate que bloquea el cierre hasta `GATE: PASS` | solo **sitios** (landing, empresa, producto, tienda, local, SaaS); **no cubre pantallas de app ni dashboards**; es cara (una página entera, cientos de miles de tokens); instala un hook de Stop en Claude Code que corre el gate al terminar cada turno |
 | **emilkowalski/skills** | 16 skills de un design engineer (ex Vercel/Linear, autor de Sonner y Vaul) | el criterio de la animación de interfaz y los detalles invisibles: `animate` (decide en orden: ¿debe animar? → propósito → easing → duración → interrupción → salida), `review-animations` (estricta, "aprobar se gana"), `find-animation-opportunities` y `remove-animations` (read-only / solo resta), `animation-performance`, `mobile-native`, `break-ui`, `prototype`, `pick-ui-library`, `emil-design-eng` (la filosofía entera) | no dirige arte ni compone páginas; su gusto es el de producto (Linear, Vercel, Raycast): sombras semitransparentes, materiales, springs. En páginas de marketing manda taste-skill |
 | **impeccable** | suite de 24 comandos + detector determinístico de 62 reglas | el principio (`init` → `PRODUCT.md`, `shape`) y el final (`audit`, `critique`, `polish`, `harden`, `adapt`, `optimize`); refinamientos puntuales (`typeset`, `layout`, `colorize`, `quieter`, `bolder`); modos persuadir/operar/leer/experiencia | su flujo de "concept-seed" y páginas de decisión es pesado; para la dirección de arte de una landing, taste-skill da mejor resultado |
 
-Son complementarias porque atacan tres momentos distintos: **decidir** (ui-ux-pro-max),
-**construir con punto de vista** (taste-skill) y **asegurar calidad** (impeccable). El error
-común es correr las tres sobre el mismo paso y que se peleen.
+Son complementarias porque atacan momentos distintos: **decidir** (ui-ux-pro-max),
+**construir con punto de vista** (taste-skill en sitios; en apps, este archivo más Emil),
+**afinar la interfaz y el movimiento** (Emil) y **asegurar calidad** (impeccable). El error
+común es correr dos sobre el mismo paso y que se peleen.
 
 ## El orden (proyecto de cero)
 
@@ -23,15 +29,16 @@ común es correr las tres sobre el mismo paso y que se peleen.
    ├─ 2. ui-ux-pro-max --design-system ► design/base.md    patrón · estilo · paleta · tipo ·
    │                                                       anti-patrones · checklist  (es un MAPA)
    │
-   ├─ 3. taste-skill: inventario → argumento → draw.mjs (3 direcciones) → idea → copy deck
-   │       + design/referencias.md pesa en la elección de dirección
+   ├─ 3. taste-skill: kind → gate --start → copy (fact sheet, voz) → plan por pantallas
+   │       → deal (hero, paleta, tipografía, momentos) → bocetos low-fi para elegir
+   │       + design/referencias.md y el inventario del brief pesan en lo que se construye
    │
-   ├─ 4. construir (tokens → hero → secciones → imágenes → estados → móvil)
+   ├─ 4. construir desde starter.html (una sección por pantalla, fotos reales, UI real)
    │       ui-ux-pro-max --domain ux / --stack para dudas puntuales de implementación
    │
-   ├─ 5. gate: lint.mjs + inspect.mjs (0 FAIL a 1440/768/390)
-   ├─ 6. mirar: crítica de 14 pasadas + score  ×3 máx
-   ├─ 7. motion
+   ├─ 5. gate: copy-lint → consistency → check → shoot → perf → gate.mjs (GATE: PASS)
+   ├─ 6. mirar: crítica de 14 pasadas + score sobre las capturas  ×3 máx
+   ├─ 7. motion (taste-skill ya puso hero entrance, hover y momentos; Emil revisa y ajusta)
    │
    └─ 8. impeccable audit → polish → (harden si va a producción) → informe
 ```
@@ -40,19 +47,19 @@ Por qué este orden y no otro:
 
 - `init` primero porque `PRODUCT.md` lo leen después `audit`, `critique` y `polish`: sin él,
   impeccable te va a ofrecer correr `init` en medio del cierre.
-- `--design-system` **antes** de `draw.mjs` porque es barato (segundos) y te dice en qué cuadrante
-  estás: qué patrón de conversión usa esta industria, qué evita, qué par tipográfico es razonable,
-  qué checklist aplica. Con eso leés mejor las tres direcciones que reparte taste-skill. Si lo
-  corrés después, lo único que hace es contradecir una decisión ya tomada.
-- `draw.mjs` **adopta** la dirección repartida; el design-system de ui-ux-pro-max se usa para
-  justificar un `--redraw` solo si hay un motivo que podés escribir (la paleta pelea con el
-  material del sujeto, la sección no puede sostener el contenido real), nunca para volver a la
-  composición que hubieras hecho igual.
+- `--design-system` **antes** del deal de taste-skill porque es barato (segundos) y te dice en
+  qué cuadrante estás: qué patrón de conversión usa esta industria, qué evita, qué par
+  tipográfico es razonable, qué checklist aplica. Con eso leés mejor lo que reparte taste-skill.
+  Si lo corrés después, lo único que hace es contradecir una decisión ya tomada.
+- taste-skill **reparte, no elige por gusto**: la primera paleta y el primer par tipográfico que
+  imprime se toman salvo que choquen con el logo o las fotos del cliente (se dice en el plan).
+  El design-system de ui-ux-pro-max no sirve para "volver a repartir hasta que salga lo que yo
+  hubiera hecho"; sirve para leer el rubro.
 - `audit`/`polish` al final porque juzgan la página construida; corridos antes, auditan un esqueleto.
 
 ## Comandos exactos
 
-Rutas: `<taste>` = carpeta de taste-skill (contiene `scripts/draw.mjs`), `<uupm>` = carpeta de
+Rutas: `<taste>` = carpeta de taste-skill (contiene `scripts/gate.mjs`), `<uupm>` = carpeta de
 ui-ux-pro-max (contiene `scripts/search.py`), `<imp>` = carpeta de impeccable (contiene
 `scripts/impeccable`). Encontralas en el paso 0 de la skill. Corré todo desde la raíz del proyecto.
 
@@ -93,53 +100,89 @@ python "<uupm>/scripts/search.py" "<tipo de producto> <rubro> <2–3 palabras cl
 
 Sin ui-ux-pro-max: usá `tipos-de-producto.md` de esta skill para el patrón y los anti-patrones.
 
-### 3. taste-skill: dirección e idea
+### 3. taste-skill: kind, copy, plan y deal
 
-Leé **entero** el `SKILL.md` de taste-skill antes de este paso (es largo y cambia entre
-versiones; lo de abajo es el resumen para que sepas qué viene).
+Leé **entero** el `SKILL.md` de taste-skill antes de este paso, y después `copy.md`,
+`copy-voice.md`, `system.md`, `layout-v4.md` y `sections.md` (la skill lo pide antes de la primera
+página). Lo de abajo es el resumen para saber qué viene. `<taste>` es su carpeta; todo se corre
+**desde la carpeta del proyecto**.
 
-```bash
-# ¿página o pantalla de app?  Página → run normal.  App → references/app-screens.md y --app.
-node <taste>/scripts/draw.mjs --list sectors        # saas dev-tool ai-product consumer-app finance
-                                                    # agency studio-portfolio personal-portfolio
-                                                    # ecommerce physical-product fashion hospitality
-                                                    # restaurant real-estate architecture event
-                                                    # health education nonprofit culture music other
-node <taste>/scripts/draw.mjs --list roles          # features showcase how-it-works testimonial proof
-                                                    # stats pricing faq cta footer intro about work
-                                                    # gallery list contact   (el hero va implícito)
+**a) El tipo de negocio decide todo.** Mapeá el tipo de producto del brief a su tabla:
 
-# Tres direcciones para elegir (las secciones salen del ARGUMENTO del brief, en su orden):
-node <taste>/scripts/draw.mjs --sector <sector> --brief "<una línea del sujeto>" \
-  --sections <roles en el orden del argumento> [--have photography,product-photo,product-ui,illustration,video] \
-  [--keep palette,type] [--tone quiet|bold|warm|technical|playful|luxury|editorial] --options 3
+| Brief | page type | site-kind | kind |
+|---|---|---|---|
+| App, SaaS, IA, herramienta dev, fintech | software | software | software |
+| Un juego | software | gaming | gaming |
+| Hardware / dispositivo técnico | product | tech | tech |
+| Cualquier otro producto físico (silla, bici, café en grano online) | product | other | product |
+| Se contrata gente: clínica, estudio, agencia, oficio | service | other | service |
+| La gente va al lugar: café, panadería, restaurante, hotel chico, tienda, gym | place | other | place |
 
-# Elegida una (la que carga algo del inventario, no la más familiar), la hoja completa:
-node <taste>/scripts/draw.mjs <mismos args sin --options> --direction <id>
+"Tech" (software, gaming, tech) admite grounds CSS, un efecto shader y escenas; **todo lo demás es
+fotos, color plano, tipografía e íconos reales**: cero WebGL, cero efectos. Un local de barrio es
+`place` y lleva 12–20 fotos en la página completa (8–12 compacta, menos de 8 la página corta).
 
-# Pantallas de app:
-node <taste>/scripts/draw.mjs --app --kind <finance|wallet|commerce|analytics|devtools|builder|creator|smb-admin|workspace|community|support|markets|report> --brief "<producto>"
-```
-
-- `--have` solo con activos que **realmente existen** (los de archivos abiertos no cuentan).
-- `--keep palette,type` cuando la marca ya fija colores o fuentes (*Fijos* del brief).
-- Con `design/referencias.md`: evaluá las tres direcciones también contra el patrón común de las
-  referencias. Si una dirección carga el patrón común **y** algo del inventario, es esa. Si
-  ninguna, `--redraw direction` **una vez**, con el motivo escrito en el brief.
-- Después de la hoja: la frase de la idea ("En esta página, **X del sujeto** se convierte en
-  **Y**"), el test del competidor, y el *live thing*. Sin las dos frases llenas desde el sujeto no
-  se empieza a construir.
-- Copy deck completo en texto plano antes de cualquier markup (titulares ≤ 2 líneas a todo ancho,
-  ~32 caracteres es seguro; una frase de apoyo debajo; un botón real; contenido completo).
-
-Imágenes:
+**b) Armar el gate antes de que exista la página.**
 
 ```bash
-node <taste>/scripts/assets.mjs "<query del inventario, no de la categoría>"   # Openverse, Wikimedia, Met, AIC
-node <taste>/scripts/assets.mjs --get <ref>                                    # descarga + fuente + licencia
-node <taste>/scripts/assets.mjs --video "<query>"                              # un clip mudo en loop
-node <taste>/scripts/assets.mjs --credits                                      # línea de créditos del footer
+node <taste>/scripts/gate.mjs --start index.html --kind <kind> --category "<qué se vende>" --primary "<acción principal>"
+# framework: --start http://localhost:5173/   o   --start dist/index.html --root dist
 ```
+
+**c) Copy primero**, con su capa de copy: fact sheet del brief, tarjeta de voz en el plan, un
+registro (`copy-registers.md`), los movimientos (`copy-moves.md`). El h1 nombra la categoría y
+el comprador o el lugar; un dato duro en la primera pantalla; un sustantivo en cada heading;
+botones como verbo + objeto. **Nada se inventa** salvo un nombre de marca acuñado (buscado antes)
+y, en un `place`, horarios y precios plausibles marcados `data-assumed`. Acá entra el
+**inventario del sujeto** del brief de design-director: la skill no lo pide, pero es de donde
+sale el dato duro, la frase que solo puede ser de este cliente y las búsquedas de fotos.
+
+**d) Plan por pantallas.** Línea 1: el kind. Línea 2: el deal, con una oración de por qué la
+paleta le va al rubro. Después una línea por sección: id, su única idea, su imagen y de qué tipo
+(objeto, uso, partes, mundo, slot, diagrama, tipografía), cuántas pantallas (1 o 2), qué sección
+lleva un momento y por qué se mueve. Elegir las fotos **ahora** (`photos.md`): su cantidad fija
+la longitud de un `place`.
+
+**e) Repartir, nunca elegir por gusto.** Cada comando guarda historial para que las páginas
+difieran:
+
+```bash
+node <taste>/assets/layout/deal.mjs --type <page type> --has <photo,ui,film,object,setting> --history .taste-skill/layout-history.json   # el hero
+node <taste>/scripts/start.mjs deal --page <kind> --trade <rubro> --history .taste-skill/history.json   # 3 paletas del rubro + 3 pares tipográficos: tomar la primera
+node <taste>/scripts/start.mjs css  --page <kind> --palette <id> --type <id> --radius soft --history .taste-skill/history.json
+node <taste>/scripts/start.mjs brand --page place --bg "#.." --ink "#.." --accent "#.." --type <id> --radius soft   # colores propios del cliente, en vez de css
+node <taste>/scripts/moments.mjs pick --page <kind> --count 1|2 --fits section,statement --photo --history .taste-skill/history.json
+```
+
+Más la tirada de nav / footer / cierre / ritmo / botones / marca con el one-liner que lista su
+`SKILL.md` § 4.4 por kind (un `place` usa la línea de `sections.md` § 4). Reglas: `--has` solo con
+activos que **realmente existen**; un producto sin fotos reparte con `--has photo` para sus
+stand-ins; **nunca violeta** (se reparte de nuevo); radio `sharp` para fintech y dev tools,
+`soft` por defecto, `round` para apps de consumo, cuadrado en un `place`. Todo el resultado va en
+la línea 2 del plan y en el comentario al tope del `<body>`.
+
+**f) Los bocetos para elegir** (`direccion-visible.md` § 1) van acá: con el hero repartido y las
+tres paletas/pares que imprimió `start.mjs deal`, armá 2–3 bocetos low-fi de la primera pantalla
+(uno con la primera paleta, otro con la segunda, uno con el hero alternativo si el deal dio dos
+válidos) y que el usuario elija mirando. Si no hay nadie, se toma la primera, como dice la skill.
+
+**Lo que ya no existe en 2.5** (por si lo ves citado en otro lado): `draw.mjs`, `inspect.mjs`,
+`lint.mjs`, `assets.mjs`, `scenes.mjs`, la hoja de "tres direcciones" de 247 sitios, el run de
+pantallas de app (`--app`), `critique.md` y `tells.md`. La crítica de 14 pasadas y el registro de
+tells viven ahora en `auditoria.md` y `anti-slop.md` de design-director.
+
+Fotos, íconos y UI real:
+
+```bash
+node <taste>/scripts/photos.mjs search "<query del inventario>"    # Wikimedia Commons: CC0 / CC BY / CC BY-SA / dominio público, JPEG grandes
+node <taste>/scripts/photos.mjs fetch <ref>                        # descarga; también imprime el recorte 4:5 para el teléfono
+node <taste>/scripts/photos.mjs credits index.html                 # la única línea de créditos del footer (lee la página)
+node <taste>/scripts/icons.mjs scan index.html --out assets/icons --colour   # íconos reales a color (Gil Barbara, Simple Icons, Lucide) como SVG locales
+```
+
+`assets/ui/<nombre>/fragment.html` trae 19 fragmentos de UI de producto (chat, diff-review,
+pipeline-board, stat, terminal-run…): se pegan en un `app-frame` y **se reescribe cada nombre,
+número y logo al del cliente**. Un software muestra su propia UI, nunca un dashboard genérico.
 
 Sin taste-skill, la dirección a mano (es lo que hace la skill por dentro):
 
@@ -150,9 +193,9 @@ Sin taste-skill, la dirección a mano (es lo que hace la skill por dentro):
    una con: una línea de por qué resuena, su ground y colores principales, su voz tipográfica, su
    firma reconocible. Al menos tres familias de material distintas.
 3. Tirá un dado honesto (`shuf -i 1-7 -n 3` o `node -e "..."`) y presentale al usuario esas
-   **tres**, con igual peso, más una "salida estándar" (la convención del rubro bien hecha, sin
-   ironía) por si la prefiere. Elegí con él. Que el dado reparta es lo que evita que caigas siempre
-   en la primera de la lista.
+   **tres** como bocetos low-fi, con igual peso, más una "salida estándar" (la convención del rubro
+   bien hecha, sin ironía) por si la prefiere. Que el dado reparta es lo que evita que caigas
+   siempre en la primera de la lista.
 4. Comprometé la elegida: estrategia de color (contenida / comprometida / paleta / empapada),
    claro u oscuro por escena de uso (quién, dónde, con qué luz), una o dos tipografías elegidas
    como objetos de ese mundo (no las de siempre: Inter, Space Grotesk, Playfair, DM Sans, Syne,
@@ -161,14 +204,22 @@ Sin taste-skill, la dirección a mano (es lo que hace la skill por dentro):
 
 ### 4. Construir
 
-Orden de trabajo de taste-skill, que vale con o sin ella: tokens → hero exacto al blueprint a
-desktop y a 390 → cada sección con su blueprint y contenido real (vecinas distintas) → imágenes
-en orden de preferencia → el live thing → plenitud (cada pantalla de desktop es un póster) → el
-marco (márgenes iguales, título, heading por sección) → estados y semántica (links y botones
-reales, foco, alt, teclado). Motion **después** del gate, no ahora.
+Con taste-skill 2.5: carpeta vacía → copiás `<taste>/assets` a `assets/` y partís de
+`assets/starter.html`; proyecto existente → sus componentes toman el markup y las clases del
+starter, con el kit en `public/assets`. Reglas de construcción (las nueve de la casa de su
+`SKILL.md`): **una sección por pantalla** (el hero solo en la primera; cada sección 1 o 2
+pantallas a 1440×900, sin que asome el heading de la siguiente); **bordes izquierdo y derecho
+iguales**; **toda imagen renderiza** a 1440/1024/768/390; **ninguna leyenda debajo de ninguna
+imagen** (créditos en una línea del footer); hover micro (card +2 px, foto zoom 1.02, botón que
+pisa) que pone el kit y **no se quita**; el hero entra una vez al cargar (`data-enter`); uno o
+dos momentos repartidos; íconos reales a color; direcciones sin número de puerta ni código
+postal, teléfonos no reales, contactos en `.example`. Se copia solo el `<section class="hero">`
+del hero repartido (`assets/layout/hero-<id>.html`), nunca su nav ni sus otras secciones.
 
-Si taste-skill está: `<taste>/assets/base.css` es una base neutra (reset, tokens, pasos fluidos de
-tipo, grilla, foco) sin look propio; `assets/app.css` y `assets/charts.js` para pantallas de app.
+Sin taste-skill, el orden que vale igual: tokens → hero a desktop y a 390 → cada sección con
+contenido real (vecinas distintas) → imágenes en orden de preferencia → el live thing →
+plenitud (cada pantalla de desktop es un póster) → el marco (márgenes iguales, título, heading
+por sección) → estados y semántica (links y botones reales, foco, alt, teclado).
 
 Si impeccable está: leé `<imp>/reference/craft-floor.md` justo antes de tocar UI. Tiene el piso de
 calidad (contraste, profundidad, espaciado, tipo, estados, superficies del navegador: selección,
@@ -176,22 +227,33 @@ caret, scrollbar, foco) y los defaults que hay que reescribir en vez de suavizar
 
 ### 5. Gate
 
+Solo los scripts de la skill, uno por vez en primer plano, cada uno abre su propio Chrome
+headless y sirve la página por http en 127.0.0.1 (nunca `file://`). `--profile` es una carpeta
+de perfil de Chrome dentro de `.taste-skill/` del proyecto o del temp del sistema.
+
 ```bash
-node <taste>/scripts/lint.mjs <carpeta de fuentes>              # patrones y frases prohibidas en el código
-node <taste>/scripts/inspect.mjs <url o index.html>             # 1440 / 768 / 390, FAIL/WARN, capturas
-node <taste>/scripts/inspect.mjs <url> --app                    # para pantallas de app
-node <taste>/scripts/inspect.mjs <url> --allow <regla>          # solo para un fijo del brief, dicho en el informe
+node <taste>/scripts/copy-lint.mjs index.html --kind <kind>                       # sin navegador, < 1 s; tells de copy
+node <taste>/scripts/consistency.mjs index.html --widths 1440,1024,820,768,390 --rhythm-widths 1440,820,768,390 --profile .taste-skill/chrome-check --page <kind> --category "<qué se vende>" --primary "<acción>"
+node <taste>/assets/layout/check.mjs --url index.html --profile .taste-skill/chrome-check --sizes 1440x900,1024x768,820x1180,768x1024,390x844 --shots shots/layout
+node <taste>/scripts/shoot.mjs --url index.html --w 1440 --out shots/1440.png --profile .taste-skill/chrome-check   # y 1024, 820, 768, 390
+node <taste>/scripts/perf.mjs index.html --profile .taste-skill/chrome-check
+node <taste>/scripts/gate.mjs index.html                                           # checker a 1440/390 + 320 + copy-lint; termina en GATE: PASS|FAIL|OPEN|SETUP|ERROR|OFF
 ```
 
-Arreglá cada FAIL; cada WARN es un error salvo que lo puedas defender en una frase. Con build step,
-el último gate sobre el **build de producción** (`vite build && vite preview`, `next build && next
-start`), no sobre el dev server.
+Arreglá cada FAIL (y cada WARN de copy-lint, o decí por qué queda); en las rondas de corrección
+`consistency.mjs --quick --widths 1440,390`. El gate se repite hasta `GATE: PASS` o `GATE: OPEN`
+(tres rondas). Un FAIL que juzgás falso se **exime** en `.taste-skill/waivers.json` con su motivo
+(cinco como máximo); nunca se engaña al checker ni se editan los archivos del kit. Un fijo del
+brief que el checker marca (un gradiente que pidió el cliente) es un waiver con "brief" de motivo.
+Con build step, el gate sobre el **build** (`--root dist`, `out` en Next), no sobre el dev server.
+Cuando el usuario dice "dejalo así", `gate.mjs --done "<lo que dijo>"` y se reportan los FAIL
+abiertos. En Claude Code el gate también corre solo al terminar cada turno (hook de Stop).
 
 Sin taste-skill: Playwright a los tres anchos y el checklist de `auditoria.md` § gate manual.
 
 ### 6. Mirar
 
-Abrí **todas** las capturas que listó el inspector. Crítica con las 14 pasadas y el score de
+Abrí **todas** las capturas de `shoot.mjs` y de `check.mjs --shots`. Crítica con las 14 pasadas y el score de
 `auditoria.md`. Arreglá los tres problemas más grandes. Repetí. Tres rondas como máximo. Se juzgan
 las imágenes: si algo se ve mal en la captura es real, diga lo que diga el código.
 
@@ -202,13 +264,17 @@ imagen, 60–90 ms, 16–32 px), feedback en cada control, una imagen que se mue
 `opacity`; todo con fallback `prefers-reduced-motion` que conserva el contenido. Nada que quede
 oculto si falla el script.
 
+Con taste-skill 2.5 la página **ya tiene** su capa base cuando llega acá: entrada del hero,
+hover y press del kit, uno o dos momentos repartidos. Emil no la reemplaza: la revisa y ajusta
+lo de interfaz (formularios, tabs, menú, toasts) y decide qué *no* animar. Nunca se quita el
+motion del kit para "calmar" la página; el checker lo exige (`motion-layer`, `hero-enter`).
+
 Tres capas, en este orden:
 
 **a) Decidir** — `find-animation-opportunities` (emilkowalski) recorre la UI y propone con
-valores exactos dónde sí y dónde no; es read-only. Para páginas, taste-skill ya trae el
-presupuesto y las *scenes* de scroll repartidas en la hoja (`references/motion.md`,
-`library/motions.json`), e impeccable `/impeccable animate` (u `overdrive` si el brief pide
-efectos extraordinarios). La regla de frecuencia de Emil pisa a todas: lo que se ve cien veces
+valores exactos dónde sí y dónde no; es read-only. Para sitios, taste-skill ya repartió los
+momentos (`moments.mjs pick`, `references/moments.md`, `motion.md`), e impeccable
+`/impeccable animate` (u `overdrive` si el brief pide efectos extraordinarios). La regla de frecuencia de Emil pisa a todas: lo que se ve cien veces
 por día no se anima; decenas de veces, se reduce; ocasional (modal, drawer, toast), animación
 estándar; raro (onboarding, celebración), puede tener delight.
 
@@ -247,6 +313,11 @@ enormes, texto no latino) en todo componente que muestre datos del usuario.
 
 Instalación de la colección de Emil: `npx skills@latest add emilkowalski/skills`.
 
+Un conflicto a resolver por capa: taste-skill 2.5 **exige** hover en cards y fotos de un sitio
+(regla 5 de su casa) y Emil dice "decenas de veces por día, reducir o quitar". No se
+contradicen: la regla de frecuencia de Emil es de **apps que se usan horas**; un sitio se visita
+una vez y el hover es parte de la lectura. En sitios manda taste-skill; en apps manda Emil.
+
 ### 8. Cierre con impeccable
 
 ```
@@ -257,7 +328,7 @@ Instalación de la colección de Emil: `npx skills@latest add emilkowalski/skill
 /impeccable adapt <target>      # si el móvil quedó como desktop apretado
 ```
 
-El detector de impeccable y `inspect.mjs` miden cosas parecidas con criterios distintos. Si uno
+El detector de impeccable y `consistency.mjs` miden cosas parecidas con criterios distintos. Si uno
 marca algo que el otro no, leé el hallazgo en contexto y decidí; no ignores a ninguno por sistema.
 
 Sin impeccable: la rúbrica técnica de `auditoria.md` (cinco dimensiones 0–4) a mano, y Lighthouse
@@ -277,7 +348,7 @@ Es un servidor MCP (`21st`), no una skill: `search` y `search_logo` son gratis; 
 - **`get_component` / `generate`** → **no** en páginas Persuadir (landing, marketing, home de
   tienda): un hero, tres cards y un pricing de catálogo es la página promedio que taste-skill
   existe para evitar. Ahí 21st es referencia para mirar, igual que una página modelo.
-- Todo lo que entre de 21st pasa igual por el gate (`inspect.mjs`, `lint.mjs`) y por
+- Todo lo que entre de 21st pasa igual por el gate (`consistency.mjs`, `copy-lint.mjs`) y por
   `review-animations` si trae movimiento: el catálogo trae sombras, gradientes y glass que las
   reglas de la casa prohíben.
 
@@ -287,7 +358,9 @@ Instalación: `claude mcp add --transport http --scope user 21st https://21st.de
 ## Orden en auditoría (modo 2)
 
 ```
- 1. antes:  inspect.mjs <url> --out design/antes  ·  lint.mjs  ·  impeccable audit + critique
+ 1. antes:  shoot.mjs --url <url> a 1440/768/390 → design/antes  ·  consistency.mjs <url> --page <kind>
+            (los dos aceptan una URL remota; el gate no)  ·  copy-lint.mjs  ·  impeccable audit + critique
+            ·  improve-animations (Emil, read-only)
             + lectura del código (framework, método de estilos, componentes, qué sobrevive)
  2. informe: design/AUDITORIA.md  (rúbrica técnica + crítica + tells + top 3 por impacto/riesgo)
  3. review → fin.   restyle/redesign →
@@ -295,7 +368,8 @@ Instalación: `claude mcp add --transport http --scope user 21st https://21st.de
  5. restyle: tipografía → color → marco → estados → componentes genéricos reemplazados
             con impeccable: typeset → colorize → layout → harden → adapt, en ese orden
     redesign: taste-skill desde "argumento" con el contenido real y la misma stack
- 6. después: inspect.mjs --out design/despues  ·  comparar a cada ancho  ·  clickear todo lo que andaba
+ 6. después: shoot.mjs → design/despues  ·  consistency.mjs  ·  gate.mjs si es local
+            ·  comparar a cada ancho  ·  clickear todo lo que andaba
  7. impeccable audit (de nuevo) → polish → informe con medidas antes/después
 ```
 
@@ -306,19 +380,20 @@ dependencias antes de agregar nada.
 
 | Conflicto típico | Quién manda | Por qué |
 |---|---|---|
-| ui-ux-pro-max sugiere "Soft UI / glassmorphism / sombras suaves" y taste-skill lo prohíbe | **taste-skill** en páginas | las reglas de la casa están medidas contra 247 sitios: los premiados usan sombras en reposo 24 % vs 48 % de los flojos |
+| ui-ux-pro-max sugiere "Soft UI / glassmorphism / sombras suaves" y taste-skill lo prohíbe fuera de tech | **taste-skill** en sitios | su checker lo mide; en un `place`/`service`/`product` son fotos, color plano y tipografía. En tech (software/gaming/hardware) taste-skill 2.5 sí admite grounds CSS y **un** efecto por página |
 | ui-ux-pro-max dice "mínimo 44 px de target" y taste-skill no lo mide | **ui-ux-pro-max / impeccable audit** | lo técnico-accesible siempre se cumple; taste-skill no lo contradice, solo no lo mide |
-| taste-skill pide "al menos cuatro imágenes reales" en un dashboard | **reglas de app** de taste-skill (`app-screens.md`) | el piso de imágenes es de páginas; una pantalla de app muestra datos reales, no fotos |
+| alguien quiere correr taste-skill sobre un dashboard o una pantalla de app | **no se corre** | taste-skill 2.5 solo hace sitios; una app se construye con `tipos-de-producto.md` § app web + `direccion-visible.md` § 6, ui-ux-pro-max para UX y stack, Emil para motion, impeccable para la técnica |
 | impeccable `critique` quiere "más personalidad" y taste-skill ya repartió una dirección quieta | **el brief / la dirección elegida** | una dirección adoptada se ejecuta a fondo; "más personalidad" no es un hallazgo, es gusto |
 | Emil recomienda sombra semitransparente para elevación y taste-skill prohíbe sombras en reposo | **las dos, por capa** | sombra solo en capas flotantes transitorias (menú, popover, toast, modal, algo arrastrado); nada en cards ni secciones quietas. Lo mismo con el blur: solo durante una transición para enmascararla, nunca en reposo |
 | Emil (y Apple) usan springs y materiales translúcidos; taste-skill los lee como tells de app generada | **el modo de la superficie** | springs en gestos y arrastre de una app, sí; en hover de una landing, no. Glass: no, salvo fijo del brief |
-| taste-skill reparte scenes de scroll en una pantalla de app que se usa todo el día | **la regla de frecuencia de Emil** | el movimiento de marketing es de páginas Persuadir; en Operar se anima lo ocasional y nada de lo frecuente |
-| el usuario pide un gradiente / una fuente de la lista negra / un eyebrow | **el usuario** | se anota como fijo en el brief, `--allow` en el inspector, y se dice en el informe |
+| taste-skill exige hover y un momento de scroll; Emil dice que lo frecuente no se anima | **por superficie** | sitio (se visita una vez): taste-skill; app (se usa horas): Emil. El movimiento de marketing es de páginas Persuadir |
+| el usuario pide un gradiente / una fuente de la lista negra / un eyebrow | **el usuario** | se anota como fijo en el brief, waiver en `.taste-skill/waivers.json` con "brief" de motivo, y se dice en el informe |
 | dos herramientas dan medidas distintas de contraste | **la peor** | si una falla, falla |
 
-Regla general: en **páginas** manda taste-skill en gusto, impeccable en técnica, ui-ux-pro-max
-informa, Emil decide el motion de los componentes. En **pantallas de app** mandan las reglas de app de taste-skill + prioridades UX de
-ui-ux-pro-max, impeccable en técnica. El brief del usuario les gana a las tres.
+Regla general: en **sitios** manda taste-skill en gusto y en el gate, impeccable en técnica,
+ui-ux-pro-max informa, Emil ajusta la interfaz. En **pantallas de app** taste-skill no entra:
+mandan `tipos-de-producto.md` + ui-ux-pro-max en UX, Emil en motion, impeccable en técnica. El
+brief del usuario les gana a todas.
 
 ## Instalación (para pasarle al usuario si falta alguna)
 

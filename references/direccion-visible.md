@@ -7,9 +7,10 @@ reescritos y adaptados; donde chocan con las reglas de la casa, mandan las regla
 
 ## 1. Que el usuario vea las direcciones antes de que construyas
 
-`draw.mjs` de taste-skill reparte tres direcciones **en texto** (una hoja con ground, voz
-tipográfica, firma). Para mucha gente eso no alcanza para elegir: la gente elige mirando. Por
-eso, después de repartir y **antes** de construir la página entera:
+taste-skill 2.5 reparte **en texto** un hero, tres paletas y tres pares tipográficos (y dice
+"tomá el primero"). Sin taste-skill, la lista de siete direcciones de `orquestacion.md` reparte
+tres. Para mucha gente el texto no alcanza para elegir: la gente elige mirando. Por eso, después
+de repartir y **antes** de construir la página entera:
 
 - Armá **2 a 4 bocetos low-fi en HTML**, uno por dirección, en `design/bocetos/<slug>.html`:
   solo la primera pantalla y una sección más, cajas y tipografía reales, el copy real del
@@ -17,7 +18,7 @@ eso, después de repartir y **antes** de construir la página entera:
   con el nombre de la foto que iría), sin motion. Veinte minutos por boceto, no más.
 - Cada boceto explora un **eje que podés nombrar** ("archivo tipográfico" vs. "la foto manda"
   vs. "campo de color"). Cuatro matices de una misma estética no son una elección.
-- Capturalos con `inspect.mjs` o Playwright a 1440 y 390 y mostrale las capturas al usuario.
+- Capturalos con `shoot.mjs --url` de taste-skill o con Playwright a 1440 y 390 y mostrale las capturas al usuario.
   **Fidelidad de decisión ≠ fidelidad de entrega**: para elegir alcanza con lo low-fi.
 - En tu mensaje, para **cada** opción: por qué resuena con el sujeto y **cuál es su costo**
   (qué sección no sostiene bien, qué foto exige, qué pierde en móvil). Una lista donde solo tu

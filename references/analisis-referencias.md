@@ -19,11 +19,12 @@ Dos límites que no se negocian:
 
 Por cada URL, en este orden de preferencia:
 
-1. **taste-skill instalada**: `node <taste>/scripts/inspect.mjs <url> --out design/refs/<slug>`.
-   Te deja capturas a 1440/768/390 (fold y página entera por tramos) y **medidas reales**: fuentes
-   efectivamente cargadas, tamaño del titular y del cuerpo, ratio entre ambos, colores dominantes,
-   cantidad de reglas/sombras/gradientes, márgenes. Las medidas son oro: después podés pedirle a
-   tu propia página las mismas proporciones.
+1. **taste-skill instalada**: `node <taste>/scripts/shoot.mjs --url <url> --w 1440 --out design/refs/<slug>/1440.png --profile .taste-skill/chrome-refs`
+   (y lo mismo con `--w 390`) para las capturas, y `node <taste>/scripts/consistency.mjs <url> --widths 1440,390 --profile .taste-skill/chrome-refs`
+   para las **medidas reales**: fuentes efectivamente cargadas (`font-load`), escala de headings
+   (`heading-scale`), contraste, ritmo de secciones, bordes, familias de cards y botones. Las
+   medidas son oro: después podés pedirle a tu propia página las mismas proporciones. (Una URL
+   remota se mide pero nunca se le envían formularios.)
 2. **Playwright** (`npx playwright screenshot --viewport-size=1440,900 --full-page <url> out.png`
    y lo mismo a 390), o Chrome DevTools MCP / claude-in-chrome si están conectados.
 3. **Sin navegador**: `WebFetch` del HTML y la CSS principal. Leés `font-family`, `@font-face`,
@@ -80,7 +81,7 @@ Acá está el gusto del usuario. Buscá en estos ejes:
 | Claro u oscuro | ¿Y en qué escena de uso lo justifica? | ground |
 | Densidad | ¿Mucho aire o mucho contenido por pantalla? | separación entre secciones y tamaño de cuerpo |
 | Imágenes | ¿Foto grande dominante, muchas chicas, ilustración, UI real, nada? | el piso de imágenes y el tipo de búsqueda en archivos |
-| Composición | ¿Centrado y simétrico, o asimétrico con grilla visible? | la familia de direcciones a elegir en `draw.mjs` |
+| Composición | ¿Centrado y simétrico, o asimétrico con grilla visible? | qué hero y qué plan por pantallas conviene (los de `sections.md` / `deal.mjs`) |
 | Movimiento | ¿Una pieza firmada o quietud? | el presupuesto de motion |
 | Tono de copy | ¿Corto y seco, cálido, técnico? | el copy deck |
 | Conversión | ¿CTA único arriba, o repetido, o diferido tras la prueba? | el argumento de la página |
@@ -93,7 +94,7 @@ direcciones es la página genérica que esta skill existe para evitar.
 
 Las referencias que el usuario elige suelen traer tells que *a él le gustan* porque los vio mil
 veces. Nombralos en la ficha y, si el usuario insiste en uno, se respeta como **fijo** y se anota
-en el brief para que el inspector no lo marque (`--allow` en taste-skill). Pero por defecto, que
+en el brief y como waiver del checker (`.taste-skill/waivers.json`, motivo "brief"). Pero por defecto, que
 una referencia use eyebrows o cards con ícono no es motivo para usarlas.
 
 Tampoco se adopta lo que depende de un activo que el usuario no tiene: una referencia con
@@ -112,6 +113,7 @@ Cinco líneas, antes de seguir:
 5. "¿Leí bien?"
 
 Con el OK, los patrones adoptados pasan al brief (sección *Referencias*) y pesan en la elección de
-dirección: si taste-skill reparte tres direcciones, elegís la que mejor carga el patrón común
-**y** algo que solo tiene este sujeto; si ninguna lo hace y podés decir por qué, es un `--redraw`
-con motivo escrito.
+dirección: con taste-skill, se toma lo primero que reparte salvo que choque con el patrón común
+de las referencias **y** con el material del cliente a la vez, y entonces se toma lo segundo con
+el motivo escrito en la línea 2 del plan; sin taste-skill, se elige entre las tres direcciones
+tiradas la que mejor carga el patrón común y algo que solo tiene este sujeto.

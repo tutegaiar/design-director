@@ -24,9 +24,9 @@ de este sujeto; prueba cada afirmación con algo real; un solo botón que dice l
 
 **Estructura**: sale del **argumento** del brief, no de una plantilla. Cada sección es una
 afirmación con su prueba; sin afirmación no hay sección. Esto es lo que evita la secuencia de
-stock *hero → logos → tres features → testimonio → pricing → CTA*. Roles disponibles (los de
-`draw.mjs --list roles`): features, showcase, how-it-works, testimonial, proof, stats, pricing,
-faq, cta, footer, intro, about, work, gallery, list, contact.
+stock *hero → logos → tres features → testimonio → pricing → CTA*. Con taste-skill 2.5 el plan
+por kind está en su `sections.md` (software, gaming, product, service, place), una sección por
+pantalla; el argumento decide cuáles de esas secciones existen y en qué orden.
 
 **Primera pantalla**: titular ≤ 2 líneas (~5 palabras, ~32 caracteres es la mediana de los sitios
 premiados); una frase de apoyo justo debajo que diga en llano qué es la cosa si el titular es un
@@ -76,8 +76,11 @@ llegar). La home persuade; las interiores informan.
 ## App web / dashboard / admin (Operar)
 
 Acá la ambición es **no estorbar**. La persona lo usa horas; lo que en una landing es firma, acá
-es ruido. taste-skill tiene un run propio (`references/app-screens.md`, `draw.mjs --app`,
-`inspect.mjs --app`); leelo entero si está instalada.
+es ruido.
+
+**taste-skill no entra acá**: la 2.5 solo construye sitios. Una app se diseña con esta sección,
+`direccion-visible.md` § 6 (páginas de datos), ui-ux-pro-max (`--design-system --density 7-8`,
+`--domain ux`, `--stack`), Emil para el motion y `mobile-native`, e impeccable para la técnica.
 
 **Pregunta de la pantalla**: cada pantalla responde una pregunta ("¿qué tengo que atender hoy?",
 "¿cómo viene el mes?", "¿quién está de licencia esta semana?"). Si no podés escribirla, la pantalla
@@ -119,7 +122,7 @@ px es aceptable acá); quien entra una vez al mes quiere guía. Preguntalo (`ent
 se trabaja con tokens; no se reinventa un botón. ui-ux-pro-max tiene guías por stack
 (`--stack shadcn`, `--stack react`, `--domain chart`).
 
-**Gate**: `inspect.mjs --app` si taste-skill está; impeccable `audit` con la dimensión de
+**Gate**: Playwright a 1440/768/390 y el checklist de `auditoria.md` § 5; impeccable `audit` con la dimensión de
 integridad; prueba con teclado de punta a punta.
 
 ---

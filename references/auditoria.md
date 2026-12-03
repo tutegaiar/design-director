@@ -10,8 +10,10 @@ intenciones en él. La imagen solo muestra lo que hay.
 ## 1. Registrar el antes (modo 2) / el estado (paso 7)
 
 ```bash
-node <taste>/scripts/inspect.mjs <url> --out design/antes        # o --out design/ronda-N
-node <taste>/scripts/lint.mjs <fuentes>
+node <taste>/scripts/shoot.mjs --url <url> --w 1440 --out design/antes/1440.png --profile .taste-skill/chrome-check   # y 768, 390
+node <taste>/scripts/consistency.mjs <url> --widths 1440,768,390 --profile .taste-skill/chrome-check --page <kind>
+node <taste>/scripts/copy-lint.mjs index.html --kind <kind>      # solo con el HTML local
+node <taste>/scripts/gate.mjs index.html                          # solo página local; GATE: PASS|FAIL|…
 /impeccable audit <target>
 /impeccable critique <target>
 /improve-animations           # emilkowalski: si hay motion en el código; read-only, plan priorizado
@@ -41,7 +43,7 @@ Bandas: 18–20 excelente · 14–17 bien · 10–13 aceptable · 6–9 pobre ·
 ## 3. Crítica: las catorce pasadas
 
 Sobre `desktop-fold`, después las hojas de desktop, después `mobile-fold` y las de móvil. Una
-pasada por vez, sin mezclarlas. (De `critique.md` de taste-skill; úsala con o sin ella.)
+pasada por vez, sin mezclarlas. (Viene del `critique.md` de taste-skill 2.1; la 2.5 ya no lo trae, así que vive acá.)
 
 1. **Un segundo, después cinco.** Mirá y apartá la vista. ¿Qué viste? Tiene que haber una sola
    respuesta: una palabra, una imagen, un objeto. Si la respuesta es "un sitio web", no hay foco.
@@ -117,14 +119,14 @@ Calibración: un Site of the Day real queda en 7.5–8.0. Un 8.5 honesto es raro
 tu propio trabajo es 9, puntualo de nuevo como el jurado que no lo construyó.
 
 **Caps** (pisan la aritmética):
-- cualquier FAIL del inspector todavía abierto → total ≤ **6.0**;
+- cualquier FAIL del checker (`consistency.mjs` / `gate.mjs`) todavía abierto y sin waiver → total ≤ **6.0**;
 - un titular de tres o más líneas en algún ancho, un eyebrow, labels en mono, 01/02/03, un
   gradiente decorativo, una sombra en reposo o una hairline decorativa visible en captura → total
   ≤ **6.5**;
 - falla la pasada 3 (podría ser de cualquiera) → creatividad ≤ **6**;
 - la idea sirve para el competidor (pasada 14) → creatividad ≤ **7**.
 
-## 5. Gate manual (sin `inspect.mjs`)
+## 5. Gate manual (sin taste-skill)
 
 A 1440, 768 y 390, sobre el build de producción:
 
@@ -147,7 +149,7 @@ A 1440, 768 y 390, sobre el build de producción:
 
 ```markdown
 # Auditoría — <proyecto> — <fecha>
-Alcance: <páginas/pantallas> · Modo: <persuadir/operar/leer> · Stack: <…> · Herramientas: <inspect.mjs | impeccable audit | Playwright | manual>
+Alcance: <páginas/pantallas> · Modo: <persuadir/operar/leer> · Stack: <…> · Herramientas: <consistency.mjs + gate.mjs | impeccable audit | Playwright | manual>
 
 ## Resumen en tres líneas
 <qué es, cómo está, qué pasaría si se arreglan las tres cosas de abajo>
@@ -185,7 +187,7 @@ tipografía → color → marco → estados → componentes genéricos → motio
 | titular 1440 / 390 (px, líneas) | | |
 | cuerpo (px) · ratio | | |
 | fuentes cargadas | | |
-| FAIL / WARN inspector | | |
+| FAIL / WARN checker · línea GATE | | |
 | contraste mínimo | | |
 | Lighthouse a11y / perf | | |
 | puntaje técnico / crítica | | |

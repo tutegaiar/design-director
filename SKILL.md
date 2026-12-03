@@ -32,7 +32,7 @@ Antes de preguntar nada, averiguá qué skills hermanas existen. Buscá en `~/.c
 
 | Skill | Cómo se reconoce | Para qué la vas a usar |
 |---|---|---|
-| **taste-skill** (`design-taste-frontend`) | carpeta con `scripts/draw.mjs`, `scripts/inspect.mjs` | dirección de arte, idea, construcción anti-slop, inspector en Chrome real, crítica tipo jurado |
+| **taste-skill** (`design-taste-frontend`, v2.5) | carpeta con `scripts/gate.mjs`, `scripts/consistency.mjs`, `assets/starter.html` | **solo sitios** (landing, empresa, producto, tienda, local, SaaS): sistema de página, hero/paleta/tipografía/momentos repartidos, fotos reales con licencia, checker en Chrome real y gate. No cubre pantallas de app |
 | **ui-ux-pro-max** | carpeta con `scripts/search.py` y `data/*.csv` | sistema de diseño base por tipo de producto, guías UX, stack, a11y, charts |
 | **impeccable** | carpeta con `scripts/impeccable` y `reference/*.md` | `init` (PRODUCT.md), `audit`, `critique`, `polish`, `harden`, `typeset`, `layout`, `adapt` |
 | **emilkowalski/skills** | carpetas `animate`, `review-animations`, `find-animation-opportunities`, `mobile-native`, `break-ui`… | criterio de animación de interfaz (qué animar, easing, duración), revisión estricta de motion, apps que se sientan nativas en el celular, stress-test con datos feos |
@@ -45,7 +45,7 @@ instalación (están en ese mismo archivo) y seguí igual.
 
 También detectá el stack del proyecto (`package.json`, `composer.json`, `astro.config.*`,
 `tailwind.config.*`, un `wp-content/`, o nada) y si hay forma de ver el navegador (Chrome/Edge
-instalado para `inspect.mjs`, Playwright, Chrome DevTools MCP, claude-in-chrome). Nunca asumas el
+instalado para el checker de taste-skill, Playwright, Chrome DevTools MCP, claude-in-chrome). Nunca asumas el
 stack: si no se detecta y hay que construir, es una pregunta del paso 1.
 
 ## Paso 1 · Modo de trabajo
@@ -83,8 +83,8 @@ Leé `references/entrevista.md` y seguí el bloque del modo elegido. Reglas gene
 ## Paso 3 · Análisis de páginas modelo (si las hay)
 
 Si el usuario pasó referencias, leé `references/analisis-referencias.md` y seguí el protocolo
-completo: capturás cada sitio a 1440 y 390 px (con `inspect.mjs <url>` de taste-skill si está,
-que además te da fuentes cargadas, tamaños y colores medidos; si no, Playwright, Chrome MCP o
+completo: capturás cada sitio a 1440 y 390 px (con `shoot.mjs --url <url>` y
+`consistency.mjs <url>` de taste-skill si está, que además miden fuentes, escala y contraste; si no, Playwright, Chrome MCP o
 `WebFetch` del HTML), mirás las capturas y llenás la ficha por sitio. El resultado es
 `design/referencias.md` con:
 
@@ -121,20 +121,24 @@ El orden de las skills y los comandos exactos están en `references/orquestacion
 1. *Verdad del producto* → `impeccable init` (PRODUCT.md). Sin impeccable: la sección del brief.
 2. *Sistema base por tipo de producto* → `ui-ux-pro-max --design-system` para orientarte en
    patrón, tono, anti-patrones de la industria y checklist. Es un piso y un mapa, no el diseño.
-3. *Dirección de arte e idea* → taste-skill: inventario, argumento, `draw.mjs` (tres direcciones,
-   elegís la que carga algo que solo tiene este cliente), la frase de la idea, el "live thing".
-   Si hay referencias, el `design/referencias.md` pesa en la elección de dirección y puede
-   justificar un `--redraw` con motivo escrito. Sin taste-skill: la lista de siete direcciones de
-   `orquestacion.md` y la tirada manual. Antes de construir, **bocetos low-fi en HTML de 2 a 4
-   direcciones** para que el usuario las vea y elija (`references/direccion-visible.md` § 1): un
-   eje nombrable por opción, costo escrito de cada una, nombres estables. Si no hay nadie para
-   elegir, elegís vos una dirección nombrable y la dejás escrita.
-4. *Palabras antes que markup* → copy deck completo (titulares de dos líneas máximo, contenido
-   real y completo, nunca pruebas inventadas: sin testimonios, logos ni métricas falsas).
-5. *Construir* → tokens → hero → secciones → imágenes reales (propias > generadas > archivos
-   abiertos con crédito > dibujadas) → estados → móvil como composición propia. Para pantallas de
-   app/dashboard seguí `references/tipos-de-producto.md` § app web y las reglas de app de taste-skill.
-6. *Gate* → `lint.mjs` + `inspect.mjs` a 1440/768/390 con 0 FAIL, o Playwright + checklist manual.
+3. *Dirección e idea* → taste-skill (solo si es un **sitio**): el kind del negocio decide todo,
+   `gate.mjs --start`, copy primero con su capa de voz, plan por pantallas, y el **deal** (hero,
+   paleta, tipografía, momentos; se toma lo primero que reparte, nunca se elige por gusto). El
+   inventario del brief y `design/referencias.md` alimentan el copy, las fotos y la idea que solo
+   puede ser de este cliente. Sin taste-skill, o para una app: la lista de siete direcciones de
+   `orquestacion.md` y la tirada manual. Antes de construir, **bocetos low-fi en HTML de 2 a 3
+   opciones** para que el usuario elija mirando (`references/direccion-visible.md` § 1): un eje
+   nombrable por opción, costo escrito de cada una, nombres estables. Si no hay nadie para
+   elegir, se toma la primera repartida y se deja escrito.
+4. *Palabras antes que markup* → copy completo (titulares de dos líneas máximo, un dato duro en
+   la primera pantalla, contenido real; nunca pruebas inventadas: sin testimonios, logos ni
+   métricas falsas; lo que falta va como `[PLACEHOLDER]`).
+5. *Construir* → en un sitio, desde `starter.html` de taste-skill: una sección por pantalla,
+   bordes iguales, fotos reales (propias > stand-ins con licencia de `photos.mjs` > dibujadas),
+   UI real del producto en software, sin leyendas bajo las imágenes. En una app/dashboard,
+   `references/tipos-de-producto.md` § app web y `direccion-visible.md` § 6; taste-skill no entra.
+6. *Gate* → `copy-lint` → `consistency` → `check` → `shoot` → `perf` → `gate.mjs` hasta
+   `GATE: PASS` (tres rondas), o Playwright + checklist manual de `auditoria.md` § 5.
 7. *Mirar* → crítica sobre capturas con las 14 pasadas y el score de jurado (`references/auditoria.md`
    § crítica). Arreglar los tres problemas más grandes, mirar de nuevo. Tres rondas máximo.
 8. *Movimiento* → recién ahora la capa de motion: `find-animation-opportunities` para decidir dónde
@@ -147,8 +151,9 @@ El orden de las skills y los comandos exactos están en `references/orquestacion
 
 **Modo 2 · Auditar / rediseñar**
 
-1. *Registrar el antes* → levantar el proyecto, `inspect.mjs <url> --out design/antes` (con `--app`
-   si es pantalla de app), `lint.mjs`, `impeccable audit` + `impeccable critique`,
+1. *Registrar el antes* → levantar el proyecto, `shoot.mjs --url <url>` a 1440/768/390 en
+   `design/antes` y `consistency.mjs <url>` (aceptan URL remota), `copy-lint.mjs`,
+   `impeccable audit` + `impeccable critique`,
    `improve-animations` si el código ya tiene motion (es read-only: devuelve un plan priorizado), y
    lectura del código (framework, método de estilos, componentes, qué no se puede romper).
 2. *Informe* → `design/AUDITORIA.md` con la rúbrica de `references/auditoria.md`: cinco dimensiones
@@ -160,7 +165,8 @@ El orden de las skills y los comandos exactos están en `references/orquestacion
    de componentes genéricos → motion (`remove-animations` si está sobreanimada, después el plan de
    `improve-animations`). Con impeccable: `typeset`, `colorize`, `layout`, `harden`, `adapt`.
    Un redesign vuelve al Modo 1 desde el paso 3 con el contenido real.
-5. *Probar* → `inspect.mjs --out design/despues`, comparar antes/después a cada ancho, clickear
+5. *Probar* → `shoot.mjs` a `design/despues`, `consistency.mjs`, `gate.mjs` si es local;
+   comparar antes/después a cada ancho, clickear
    todo lo que andaba antes, y reportar medidas lado a lado.
 
 **Modo 3 · Sección o componente**
@@ -185,7 +191,9 @@ Consolidado de las tres skills; el detalle y el porqué están en `references/an
   **sin monospace** fuera de código, **sin tracked caps**, **sin una palabra acentuada** en el
   titular (itálica, serif o color distinto).
 - **Sin gradientes, sin sombras en cosas quietas, sin glows, sin glass, sin blobs, sin emojis
-  como íconos, sin cards con ícono arriba en fila de tres**, sin hairlines decorativas. La única
+  como íconos, sin cards con ícono arriba en fila de tres**, sin hairlines decorativas. Única
+  excepción: en sitios *tech* (software, gaming, hardware) taste-skill 2.5 admite grounds CSS y
+  **un** efecto por página; en un local, un servicio o un producto físico, nada. La única
   sombra admitida es la de una capa flotante transitoria (menú, popover, toast, modal, algo que
   se arrastra), semitransparente, nunca en cards ni secciones en reposo.
 - **Motion de interfaz con criterio**: lo que se usa cien veces por día no se anima (atajos de
@@ -198,8 +206,10 @@ Consolidado de las tres skills; el detalle y el porqué están en `references/an
   para notas secundarias. Dos tipografías como máximo, normalmente una.
 - **Márgenes iguales a ambos lados, nada "empujado a un costado", ningún tramo vacío** de más de
   media pantalla. Secciones vecinas con composiciones distintas; ninguna es una grilla de cards.
-- **Imágenes reales**: piso de cuatro, idealmente seis a doce. Propias > generadas > archivos
-  abiertos con crédito > dibujadas en código. Un gris placeholder es peor que nada.
+- **Imágenes reales**: en un local 12–20 fotos (8–12 compacto); en los demás, las que el sujeto
+  pide, nunca un gris placeholder. Propias > stand-ins con licencia de Wikimedia (`photos.mjs`,
+  listados en el informe como stand-ins) > dibujadas en código. **Ninguna leyenda debajo de una
+  imagen**; los créditos van en una sola línea del footer. Nunca violeta ni lavanda en la paleta.
 - **Sacar el ornamento deja espacio: no lo llenes con otro ornamento.** Llenalo con escala, con
   contenido completo o con un campo de color plano.
 - **Accesibilidad no negociable**: contraste 4.5:1, foco visible, targets de 44 px, labels
@@ -211,10 +221,11 @@ Consolidado de las tres skills; el detalle y el porqué están en `references/an
 - **No se agrega material sin preguntar** (secciones, textos, datos que "quedarían bien"), y un
   cambio chico pedido se hace chico: lo demás no se toca.
 
-Cuando dos skills se contradicen en gusto visual: en páginas (landing, marketing, portfolio,
-e-commerce) manda taste-skill; en pantallas de app mandan las reglas de app de taste-skill más las
-prioridades UX de ui-ux-pro-max; en lo técnico (a11y, performance, responsive, theming) manda
-`impeccable audit`. El brief del usuario le gana a las tres.
+Cuando dos skills se contradicen en gusto visual: en sitios (landing, empresa, producto, tienda,
+local, SaaS) manda taste-skill y su gate; en pantallas de app taste-skill no entra y mandan
+`tipos-de-producto.md` más las prioridades UX de ui-ux-pro-max y el motion de Emil; en lo técnico
+(a11y, performance, responsive, theming) manda `impeccable audit`. El brief del usuario le gana
+a todas.
 
 ## Si el usuario no sabe por dónde empezar
 
@@ -228,12 +239,14 @@ situación (app web, e-commerce, auditoría, rediseño, componente, solo animaci
 
 ## Informe final
 
-No reportes hasta que: el inspector muestre 0 FAIL en los tres anchos sobre la versión final,
+No reportes hasta que: el gate diga `GATE: PASS` (o `OPEN` tras tres rondas, dicho) sobre la
+versión final, o sin taste-skill el checklist manual esté completo,
 hayas abierto todas las capturas después del último cambio, cada sección tenga heading, los
 márgenes coincidan y la crítica de la última ronda esté escrita. Después, breve:
 
-- modo y tipo de producto; dirección elegida (nombre y seed si la repartió taste-skill) y cada
-  `--redraw` con su motivo;
+- modo y tipo de producto; con taste-skill: la línea `GATE:` primero, el kind, el deal (paleta y
+  por qué le va al rubro, par tipográfico, hero, momentos, efecto si es tech), cada waiver con su
+  motivo y cada FAIL abierto; sin ella: la dirección elegida y por qué;
 - la frase de la idea y el "live thing";
 - qué referencias se analizaron y qué patrones se adoptaron;
 - score de la última crítica y qué queda flojo;

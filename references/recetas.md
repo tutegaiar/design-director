@@ -12,7 +12,7 @@ momento). No hace falta invocar las skills a mano salvo que quieras forzar una.
 | **design-director** (esta) | el director: entrevista, brief, referencias, orquesta | siempre, primero |
 | **impeccable** | la verdad del producto al principio y la QA técnica al final | `init` al inicio · `audit`/`polish`/`harden` al cierre · `typeset`/`colorize`/`layout` en rediseños |
 | **ui-ux-pro-max** | el mapa del rubro: patrón, anti-patrones, paleta y tipografía razonables, guías UX por stack | después de `init`, antes de diseñar; y consultas puntuales mientras construís |
-| **taste-skill** | el director de arte: la idea del sujeto, tres direcciones, fotos reales, inspector en Chrome, crítica de jurado | en el centro: desde la dirección hasta el gate |
+| **taste-skill** (2.5) | el constructor de **sitios**: el kind del negocio decide todo, copy con voz, hero/paleta/tipografía/momentos repartidos, fotos reales con licencia, checker y gate en Chrome. No hace apps | en el centro: desde el copy hasta `GATE: PASS` |
 | **emilkowalski/skills** | el design engineer: qué animar y qué no, easing, duración, que la app se sienta nativa, romper la UI con datos feos | después de construir, antes del cierre |
 | **gsap-skills / Motion AI Kit** (opcionales) | la API de la librería de animación | solo cuando Emil o taste-skill ya decidieron qué animar |
 
@@ -29,10 +29,10 @@ Sirve para el 80 % de los casos: una landing, un sitio, una página de producto.
  1. "quiero diseñar <lo que sea>"          → design-director arranca: modo, entrevista, brief
  2. /impeccable init                        → PRODUCT.md (responde con el brief, no repitas)
  3. ui-ux-pro-max --design-system           → design/base.md: patrón del rubro + anti-patrones
- 4. taste-skill                             → inventario → argumento → 3 direcciones → idea → copy deck
- 4b. bocetos low-fi (2-4, HTML)             → el usuario ELIGE mirando; costo escrito de cada opción
+ 4. taste-skill                             → kind → gate --start → copy con voz → plan por pantallas → deal
+ 4b. bocetos low-fi (2-3, HTML)             → el usuario ELIGE mirando; costo escrito de cada opción
  5. construir                               → tokens → hero → secciones → fotos reales → móvil
- 6. lint.mjs + inspect.mjs (0 FAIL)         → el gate de taste-skill a 1440/768/390
+ 6. copy-lint → consistency → check → shoot → perf → gate.mjs   hasta GATE: PASS (3 rondas)
  7. crítica sobre capturas × hasta 3        → 14 pasadas + score; arreglar los 3 peores; repetir
  8. motion: find-animation-opportunities    → animate → review-animations   (Emil)
  9. /impeccable audit → polish → harden     → cierre técnico
@@ -67,9 +67,10 @@ design-director (modo: de cero, tipo: app web)
 → /impeccable init
 → ui-ux-pro-max --design-system  (query "<rubro> dashboard internal", --density 7-8)
    + --domain ux / --stack <shadcn|react|vue…> para formularios, tablas, estados
-→ taste-skill en modo app:  draw.mjs --app --kind <kind>   (NO el run de páginas)
+→ taste-skill NO entra (2.5 solo hace sitios): dirección a mano (orquestacion.md § 3, sin taste-skill)
+   + tipos-de-producto.md § app web + direccion-visible.md § 6 (páginas de datos)
 → construir pantalla por pantalla (cada una responde una pregunta; estados vacío/cargando/error)
-→ inspect.mjs --app
+→ Playwright a 1440/768/390 + gate manual de auditoria.md § 5
 → Emil: find-animation-opportunities → animate (regla de frecuencia) → mobile-native si se usa en el celular
 → break-ui en todo componente con datos del usuario
 → /impeccable audit → harden → polish
@@ -90,7 +91,7 @@ Y antes que cualquier skill: fotos de producto consistentes. Sin eso no hay rece
 ```
 "auditame el diseño de <url o cómo levantarlo>"
 → design-director (modo: auditoría, alcance: review)
-→ inspect.mjs <url> --out design/antes  +  lint.mjs
+→ shoot.mjs --url <url> → design/antes  +  consistency.mjs <url>  +  copy-lint.mjs   (los dos primeros aceptan URL remota)
 → /impeccable audit + /impeccable critique
 → improve-animations   (si tiene motion; read-only)
 → design/AUDITORIA.md: puntaje técnico /20, crítica con score, tells, top 3, plan
@@ -104,7 +105,7 @@ La receta D primero, siempre. Después:
 → restyle:  /impeccable typeset → colorize → layout → harden → adapt
             motion: remove-animations (si está sobreanimada) → plan de improve-animations → review-animations
    redesign: taste-skill desde "argumento" con el contenido real, misma stack
-→ inspect.mjs --out design/despues  →  comparar antes/después, clickear todo lo que andaba
+→ shoot.mjs → design/despues  +  consistency.mjs  +  gate.mjs si es local  →  comparar antes/después, clickear todo lo que andaba
 → /impeccable audit (de nuevo) → polish → informe con medidas lado a lado
 ```
 Nunca se migra de framework ni de librería de estilos en un rediseño.
@@ -117,7 +118,7 @@ Nunca se migra de framework ni de librería de estilos en un rediseño.
 → construir → gate sobre la página que lo contiene → crítica de la captura
 → animate + review-animations si tiene movimiento → break-ui si muestra datos
 ```
-No corras `init`, `--design-system` ni `draw.mjs` para un componente.
+No corras `init`, `--design-system` ni el deal de taste-skill para un componente.
 
 ### G. "Solo quiero que las animaciones estén bien"
 No hace falta design-director. Directo con Emil:
@@ -133,7 +134,7 @@ GSAP o Motion solo para escribir la API de una pieza que Emil ya decidió.
 ### H. "Funciona en Chrome pero en el celular se siente raro"
 `mobile-native` (Emil) primero: hover pegajoso, flash de tap, 100vh, inputs que hacen zoom,
 notch, carruseles. Después `/impeccable adapt` si el móvil es el desktop apretado. Después
-`inspect.mjs` a 390.
+`consistency.mjs --widths 390` y `shoot.mjs --w 390`.
 
 ### I. Poco tiempo o pocos tokens
 Versión corta que igual evita el slop:
@@ -149,7 +150,7 @@ Lo que perdés: las fotos de archivos abiertos, el inspector automático y la cr
 Lo que no perdés: la idea del sujeto y las prohibiciones.
 
 ### J. Tengo referencias y quiero que las use bien
-Pasalas desde el primer mensaje. design-director las captura con `inspect.mjs <url>` (medidas
+Pasalas desde el primer mensaje. design-director las captura con `shoot.mjs` y `consistency.mjs <url>` (medidas
 reales: fuentes, tamaños, colores), llena una ficha por sitio, saca lo común y te lo devuelve en
 cinco líneas para confirmar. Eso pesa en la elección de dirección de taste-skill. No se copia
 ninguna; se adoptan patrones.
@@ -158,10 +159,10 @@ ninguna; se adoptan patrones.
 
 ## Qué no hacer
 
-- No correr `draw.mjs` (taste-skill) y `--design-system` (ui-ux-pro-max) **después** de haber
+- No correr el deal de taste-skill y `--design-system` (ui-ux-pro-max) **después** de haber
   decidido: solo van a contradecir lo decidido. Van antes.
 - No correr `impeccable audit` sobre un esqueleto: audita al final.
-- No usar el run de páginas de taste-skill para una pantalla de app (`--app` existe para eso).
+- No usar taste-skill para una pantalla de app o un dashboard: 2.5 solo hace sitios.
 - No animar con GSAP/Motion antes de que Emil o taste-skill digan qué se anima.
 - No mezclar dos librerías de animación en una página.
 - No pedir "colores" ni "estilo" en la entrevista: salen del sujeto y de las referencias.
