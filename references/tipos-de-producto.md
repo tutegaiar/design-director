@@ -102,6 +102,10 @@ no está diseñada.
 - **navegación**: lateral plegable o superior, ≤ 5 destinos principales, siempre se sabe dónde se
   está; en móvil la navegación se guarda y la pantalla se recompone (no es el desktop apretado).
 
+**Páginas de datos**: para dashboards, tableros e informes con números, las reglas de
+`direccion-visible.md` § 6 (una oración que diga qué dicen los números, cambio con signo y
+período, color por bueno/malo, esqueletos y estados, líneas punto a punto, tabular-nums).
+
 **Motion en app**: por frecuencia. Lo que se dispara con teclado o se usa cien veces por día no
 se anima (Raycast no anima abrir/cerrar, y es la experiencia óptima); hover y navegación de
 listas, casi nada; modales, drawers y toasts, animación estándar < 300 ms con `ease-out`;

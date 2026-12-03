@@ -124,7 +124,10 @@ El orden de las skills y los comandos exactos están en `references/orquestacion
    elegís la que carga algo que solo tiene este cliente), la frase de la idea, el "live thing".
    Si hay referencias, el `design/referencias.md` pesa en la elección de dirección y puede
    justificar un `--redraw` con motivo escrito. Sin taste-skill: la lista de siete direcciones de
-   `orquestacion.md` y la tirada manual.
+   `orquestacion.md` y la tirada manual. Antes de construir, **bocetos low-fi en HTML de 2 a 4
+   direcciones** para que el usuario las vea y elija (`references/direccion-visible.md` § 1): un
+   eje nombrable por opción, costo escrito de cada una, nombres estables. Si no hay nadie para
+   elegir, elegís vos una dirección nombrable y la dejás escrita.
 4. *Palabras antes que markup* → copy deck completo (titulares de dos líneas máximo, contenido
    real y completo, nunca pruebas inventadas: sin testimonios, logos ni métricas falsas).
 5. *Construir* → tokens → hero → secciones → imágenes reales (propias > generadas > archivos
@@ -161,7 +164,9 @@ El orden de las skills y los comandos exactos están en `references/orquestacion
 
 **Modo 3 · Sección o componente**
 
-Heredar tokens, tipografía y composición del entorno. Nada de dirección nueva. Si el usuario duda
+Heredar tokens, tipografía y composición del entorno. Nada de dirección nueva. Un cambio
+puntual se mantiene puntual: se toca solo lo pedido y lo demás queda exactamente igual; si creés
+que conviene más, lo sugerís en una línea al final (`references/direccion-visible.md` § 2). Si el usuario duda
 entre variantes, `prototype` (de emilkowalski/skills) arma varias detrás de un selector para
 compararlas en vivo. Construir, pasar el gate sobre la página que lo contiene, criticar la captura,
 `break-ui` con datos de peor caso, `review-animations` si tiene movimiento. Si el entorno es genérico y el usuario
@@ -198,8 +203,12 @@ Consolidado de las tres skills; el detalle y el porqué están en `references/an
   contenido completo o con un campo de color plano.
 - **Accesibilidad no negociable**: contraste 4.5:1, foco visible, targets de 44 px, labels
   visibles en formularios, `alt`, teclado, `prefers-reduced-motion`.
-- **Nunca se inventa prueba**: ni clientes, ni reseñas, ni logos, ni cifras. Contenido de muestra sí
-  (nombres de platos, habitaciones), listado en el informe para que lo confirmen.
+- **Nunca se inventa prueba**: ni clientes, ni reseñas, ni logos, ni cifras. Un dato que falta va
+  como placeholder visible entre corchetes (`[TU PRECIO]`), nunca como un número verosímil.
+  Contenido de muestra sí (nombres de platos, habitaciones), en archivos `sample-*` y listado en
+  el informe para que lo confirmen.
+- **No se agrega material sin preguntar** (secciones, textos, datos que "quedarían bien"), y un
+  cambio chico pedido se hace chico: lo demás no se toca.
 
 Cuando dos skills se contradicen en gusto visual: en páginas (landing, marketing, portfolio,
 e-commerce) manda taste-skill; en pantallas de app mandan las reglas de app de taste-skill más las
@@ -230,6 +239,7 @@ márgenes coincidan y la crítica de la última ronda esté escrita. Después, b
 - toda imagen encontrada con título, autor, licencia y fuente, y dónde está su crédito;
 - qué imágenes son dibujos o genéricas y deben reemplazarse; qué contenido de muestra hay que
   confirmar; qué quedó sin cablear (checkout, formulario, analítica);
+- placeholders `[…]` que quedaron por completar y archivos `sample-*` con datos de muestra;
 - en auditoría: medidas antes/después lado a lado.
 
 No afirmes un chequeo que no corriste.
@@ -245,4 +255,5 @@ No afirmes un chequeo que no corriste.
 | `references/tipos-de-producto.md` | Antes de construir. Landing, sitio institucional, app web/dashboard, e-commerce, portfolio: estructura, conversión, patrones UX propios de cada uno. |
 | `references/auditoria.md` | Modo 2 y paso 7. Rúbrica técnica (0-4 × 5), las 14 pasadas de crítica, el score de jurado, los caps, el formato del informe. |
 | `references/anti-slop.md` | Cuando dudás si algo es una decisión o un default. El registro de tells y con qué se reemplaza cada uno. |
+| `references/direccion-visible.md` | Antes de construir (bocetos low-fi para elegir dirección), en cualquier cambio puntual, al recrear una UI existente, al derivar colores, y en dashboards o páginas de datos. |
 | `references/recetas.md` | Cuando el usuario no sabe por dónde empezar o pregunta qué skill va primero. La fórmula por defecto y una receta por situación, con lo que el usuario escribe en cada paso. |

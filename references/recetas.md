@@ -30,6 +30,7 @@ Sirve para el 80 % de los casos: una landing, un sitio, una página de producto.
  2. /impeccable init                        → PRODUCT.md (responde con el brief, no repitas)
  3. ui-ux-pro-max --design-system           → design/base.md: patrón del rubro + anti-patrones
  4. taste-skill                             → inventario → argumento → 3 direcciones → idea → copy deck
+ 4b. bocetos low-fi (2-4, HTML)             → el usuario ELIGE mirando; costo escrito de cada opción
  5. construir                               → tokens → hero → secciones → fotos reales → móvil
  6. lint.mjs + inspect.mjs (0 FAIL)         → el gate de taste-skill a 1440/768/390
  7. crítica sobre capturas × hasta 3        → 14 pasadas + score; arreglar los 3 peores; repetir
@@ -44,7 +45,7 @@ Lo que escribís vos, en orden:
    sitios: <urls>"` (las URLs son opcionales).
 2. Respondés la entrevista (tres rondas máximo).
 3. `"ok"` al brief.
-4. Elegís una de las tres direcciones cuando te las muestre (o decís `"elegí vos y anotá por qué"`).
+4. Elegís una de las direcciones mirando los bocetos low-fi (o decís `"elegí vos y anotá por qué"`).
 5. Esperás. Cuando te muestre capturas, mirás y decís qué te molesta en lenguaje llano ("está todo
    a la izquierda", "el título es muy largo"): esas frases son las que mejor corrige.
 6. `"ok, cerrá"` cuando te guste.

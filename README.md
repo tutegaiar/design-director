@@ -96,6 +96,7 @@ design-director/
     ├── tipos-de-producto.md      landing, institucional, app web, e-commerce, portfolio, docs
     ├── auditoria.md              rúbrica técnica, 14 pasadas de crítica, score, informe
     ├── anti-slop.md              registro de tells de página generada y reemplazos
+    ├── direccion-visible.md      bocetos low-fi para elegir, cambios acotados, color con fórmula, páginas de datos
     └── recetas.md                fórmula por defecto y receta por situación
 ```
 
