@@ -51,6 +51,9 @@ npx skills@latest add emilkowalski/skills
 
 # opcionales para implementar motion: GSAP (scroll, timelines) o Motion (React)
 npx skills add https://github.com/greensock/gsap-skills
+
+# opcional: 21st MCP (catálogo de componentes y logos SVG; key en 21st.dev/mcp)
+claude mcp add --transport http --scope user 21st https://21st.dev/api/mcp --header "x-api-key: TU_KEY"
 ```
 
 ## Si no sabés por dónde empezar

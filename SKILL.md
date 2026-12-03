@@ -36,6 +36,7 @@ Antes de preguntar nada, averiguá qué skills hermanas existen. Buscá en `~/.c
 | **ui-ux-pro-max** | carpeta con `scripts/search.py` y `data/*.csv` | sistema de diseño base por tipo de producto, guías UX, stack, a11y, charts |
 | **impeccable** | carpeta con `scripts/impeccable` y `reference/*.md` | `init` (PRODUCT.md), `audit`, `critique`, `polish`, `harden`, `typeset`, `layout`, `adapt` |
 | **emilkowalski/skills** | carpetas `animate`, `review-animations`, `find-animation-opportunities`, `mobile-native`, `break-ui`… | criterio de animación de interfaz (qué animar, easing, duración), revisión estricta de motion, apps que se sientan nativas en el celular, stress-test con datos feos |
+| **21st MCP** (opcional; tools `search`, `get_component`, `get_inspiration`, `search_logo`, `generate`) | aparece como servidor MCP `21st` | logos SVG reales de marcas para secciones de clientes/tecnologías; patrones probados de componentes en apps y en el modo 3. Nunca para armar páginas Persuadir pegando bloques; ver `orquestacion.md` § 21st |
 | **gsap-skills** / **Motion AI Kit** (opcionales) | carpetas `gsap-core`, `gsap-scrolltrigger`…; skill `/motion` o MCP de motion.dev | implementar bien el motion en GSAP (scroll, timelines) o en Motion (componentes React); ver `orquestacion.md` § 7 |
 
 Anotá cuáles encontraste. No frenes si falta alguna: `references/orquestacion.md` dice cómo hacer

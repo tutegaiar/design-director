@@ -263,6 +263,27 @@ marca algo que el otro no, leé el hallazgo en contexto y decidí; no ignores a 
 Sin impeccable: la rúbrica técnica de `auditoria.md` (cinco dimensiones 0–4) a mano, y Lighthouse
 (`npx lighthouse <url> --only-categories=accessibility,performance,best-practices`) si hay Chrome.
 
+## 21st MCP (catálogo de componentes), si está conectado
+
+Es un servidor MCP (`21st`), no una skill: `search` y `search_logo` son gratis; `get_component` y
+`generate` se pagan. Reglas para que sume y no reste:
+
+- **`search_logo`** → sí, siempre que haya una lista real de marcas (clientes, tecnologías, medios
+  de pago). SVG limpios en vez de logos bajados de Google. Nunca para inventar una franja de
+  "confían en nosotros".
+- **`search` / `get_inspiration`** → en pantallas de app (Operar) y en el modo 3, para un patrón
+  probado de tabla, command menu, date picker, stepper, etc. Se adapta a los tokens del proyecto;
+  no entra con su estilo.
+- **`get_component` / `generate`** → **no** en páginas Persuadir (landing, marketing, home de
+  tienda): un hero, tres cards y un pricing de catálogo es la página promedio que taste-skill
+  existe para evitar. Ahí 21st es referencia para mirar, igual que una página modelo.
+- Todo lo que entre de 21st pasa igual por el gate (`inspect.mjs`, `lint.mjs`) y por
+  `review-animations` si trae movimiento: el catálogo trae sombras, gradientes y glass que las
+  reglas de la casa prohíben.
+
+Instalación: `claude mcp add --transport http --scope user 21st https://21st.dev/api/mcp --header "x-api-key: <key>"`
+(la key se crea en 21st.dev/mcp; nunca se commitea).
+
 ## Orden en auditoría (modo 2)
 
 ```
